@@ -88,7 +88,7 @@ export default function Home() {
     visible: { transition: { staggerChildren: 0.1 } }
   };
 
-  const navLinks = ["About", "Skills", "Experience", "Projects", "Contact"];
+  const navLinks = ["About", "Skills", "Experience", "Projects", "Education", "Certifications", "Contact"];
 
   return (
     <div className="min-h-screen bg-background text-foreground font-mono">
@@ -427,52 +427,104 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Education & Certs */}
+      {/* Education Section */}
       <section id="education" className="py-24 relative">
         <div className="container mx-auto px-4 max-w-4xl">
-          <motion.div 
+          <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-100px" }}
             variants={stagger}
-            className="grid md:grid-cols-2 gap-12"
           >
-            <div>
-              <motion.h2 variants={fadeInUp} className="text-2xl font-bold mb-8 flex items-center gap-4">
-                Education
-              </motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4">
+              <span className="text-primary">05.</span> Education
+              <div className="h-[1px] bg-border flex-1 ml-4" />
+            </motion.h2>
+
+            <div className="space-y-6">
               <motion.div variants={fadeInUp}>
-                <Card className="bg-background border-border/50">
-                  <CardHeader>
-                    <CardTitle className="text-lg">B.Tech CS with AI & ML</CardTitle>
-                    <CardDescription className="text-accent">SRM Institute of Science and Technology</CardDescription>
+                <Card className="bg-background border-border/50 hover:border-primary/40 transition-colors">
+                  <CardHeader className="flex flex-row items-start justify-between gap-4">
+                    <div>
+                      <CardTitle className="text-lg">B.Tech — Computer Science with AI &amp; ML</CardTitle>
+                      <CardDescription className="text-accent mt-1 text-sm font-sans">
+                        SRM Institute of Science and Technology · Chennai, India
+                      </CardDescription>
+                    </div>
+                    <span className="shrink-0 text-xs font-mono text-muted-foreground bg-muted/50 px-3 py-1 rounded-full">
+                      2020 – 2024
+                    </span>
                   </CardHeader>
-                  <CardContent className="font-sans text-sm text-muted-foreground">
-                    <p>2020 – 2024 · Chennai, India</p>
-                    <p className="mt-2 text-foreground font-mono">CGPA: 8.68</p>
+                  <CardContent className="font-sans text-sm text-muted-foreground pt-0">
+                    <p className="text-foreground font-mono text-base">
+                      CGPA: <span className="text-primary">8.68</span>
+                    </p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div variants={fadeInUp}>
+                <Card className="bg-background border-border/50 hover:border-primary/40 transition-colors">
+                  <CardHeader className="flex flex-row items-start justify-between gap-4">
+                    <div>
+                      <CardTitle className="text-lg">Higher Secondary — Computer Science</CardTitle>
+                      <CardDescription className="text-accent mt-1 text-sm font-sans">
+                        Chennai, India
+                      </CardDescription>
+                    </div>
+                    <span className="shrink-0 text-xs font-mono text-muted-foreground bg-muted/50 px-3 py-1 rounded-full">
+                      2018 – 2020
+                    </span>
+                  </CardHeader>
+                  <CardContent className="font-sans text-sm text-muted-foreground pt-0">
+                    <p className="text-foreground font-mono text-base">
+                      State Board · Class XII
+                    </p>
                   </CardContent>
                 </Card>
               </motion.div>
             </div>
+          </motion.div>
+        </div>
+      </section>
 
-            <div>
-              <motion.h2 variants={fadeInUp} className="text-2xl font-bold mb-8 flex items-center gap-4">
-                Certifications
-              </motion.h2>
-              <motion.div variants={fadeInUp} className="space-y-4">
-                <Card className="bg-background border-border/50">
-                  <CardHeader className="py-4">
-                    <CardTitle className="text-base font-sans">Python for Data Science</CardTitle>
-                    <CardDescription>NPTEL</CardDescription>
-                  </CardHeader>
-                </Card>
-                <Card className="bg-background border-border/50">
-                  <CardHeader className="py-4">
-                    <CardTitle className="text-base font-sans">Developer Virtual Experience</CardTitle>
-                    <CardDescription>Accenture</CardDescription>
-                  </CardHeader>
-                </Card>
-              </motion.div>
+      {/* Certifications Section */}
+      <section id="certifications" className="py-24 bg-card/30 relative border-t border-border/30">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={stagger}
+          >
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-bold mb-12 flex items-center gap-4">
+              <span className="text-accent">06.</span> Certifications
+              <div className="h-[1px] bg-border flex-1 ml-4" />
+            </motion.h2>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {[
+                { title: "Python for Data Science", issuer: "NPTEL", year: "2023" },
+                { title: "Developer Virtual Experience Program", issuer: "Accenture", year: "2023" },
+              ].map((cert) => (
+                <motion.div key={cert.title} variants={fadeInUp}>
+                  <Card className="bg-background border-border/50 hover:border-accent/40 hover:shadow-[0_4px_20px_-6px_hsla(188,94%,43%,0.25)] transition-all duration-300">
+                    <CardHeader className="pb-3">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="w-8 h-8 rounded-md bg-accent/10 flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="text-accent text-xs font-bold font-mono">✓</span>
+                        </div>
+                        <div className="flex-1">
+                          <CardTitle className="text-base font-sans leading-snug">{cert.title}</CardTitle>
+                          <CardDescription className="mt-1 text-xs">
+                            {cert.issuer} · {cert.year}
+                          </CardDescription>
+                        </div>
+                      </div>
+                    </CardHeader>
+                  </Card>
+                </motion.div>
+              ))}
             </div>
           </motion.div>
         </div>
@@ -647,12 +699,22 @@ function SkillCategory({ title, skills }: { title: string, skills: { name: strin
   );
 }
 
-function ProjectCard({ title, description, tags }: { title: string, description: string, tags: string[] }) {
+function ProjectCard({ title, description, tags, githubUrl = "#" }: { title: string, description: string, tags: string[], githubUrl?: string }) {
   return (
     <motion.div variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}>
-      <Card className="bg-background border-border/50 h-full flex flex-col hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_10px_30px_-15px_hsla(188,94%,43%,0.3)] hover:border-accent/50 cursor-default">
-        <CardHeader>
-          <CardTitle className="text-xl group-hover:text-accent transition-colors">{title}</CardTitle>
+      <Card className="bg-background border-border/50 h-full flex flex-col hover:-translate-y-2 transition-transform duration-300 hover:shadow-[0_10px_30px_-15px_hsla(188,94%,43%,0.3)] hover:border-accent/50 cursor-default group">
+        <CardHeader className="relative">
+          <CardTitle className="text-xl group-hover:text-accent transition-colors pr-10">{title}</CardTitle>
+          <a
+            href={githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            data-testid={`link-project-github-${title.replace(/\s+/g, "-").toLowerCase()}`}
+            aria-label={`GitHub — ${title}`}
+            className="absolute top-4 right-4 p-1.5 rounded-md text-muted-foreground hover:text-foreground hover:bg-muted/60 transition-all"
+          >
+            <Github className="w-4 h-4" />
+          </a>
         </CardHeader>
         <CardContent className="flex-1 flex flex-col">
           <p className="text-muted-foreground font-sans text-sm leading-relaxed mb-6 flex-1">
