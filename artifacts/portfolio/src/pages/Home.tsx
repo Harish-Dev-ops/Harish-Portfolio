@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
-import { Download, ChevronDown, Github, Linkedin, Mail, Cloud } from "lucide-react";
+import { Download, ChevronDown, Github, Linkedin, Mail, Cloud, Sun, Moon, User, Menu, X } from "lucide-react";
+import { SiInstagram } from "react-icons/si";
+import { useTheme } from "@/components/theme-provider";
+import { useState } from "react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -26,6 +29,8 @@ const formSchema = z.object({
 
 export default function Home() {
   const { toast } = useToast();
+  const { theme, toggleTheme } = useTheme();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -83,75 +88,181 @@ export default function Home() {
     visible: { transition: { staggerChildren: 0.1 } }
   };
 
+  const navLinks = ["About", "Skills", "Experience", "Projects", "Contact"];
+
   return (
     <div className="min-h-screen bg-background text-foreground font-mono">
       {/* Navbar */}
       <nav className="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-border/50">
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <span className="font-bold text-xl tracking-tighter gradient-text">HP.</span>
-          <div className="hidden md:flex gap-6 text-sm">
-            {["About", "Skills", "Experience", "Projects", "Contact"].map((item) => (
+
+          {/* Desktop Nav */}
+          <div className="hidden md:flex items-center gap-6 text-sm">
+            {navLinks.map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors">
                 {item}
               </a>
             ))}
+            <button
+              onClick={toggleTheme}
+              data-testid="button-theme-toggle"
+              className="ml-2 p-2 rounded-full border border-border/50 hover:border-primary/50 text-muted-foreground hover:text-primary transition-all"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+          </div>
+
+          {/* Mobile Nav Controls */}
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              onClick={toggleTheme}
+              data-testid="button-theme-toggle-mobile"
+              className="p-2 rounded-full border border-border/50 hover:border-primary/50 text-muted-foreground hover:text-primary transition-all"
+              aria-label="Toggle theme"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              data-testid="button-mobile-menu"
+              className="p-2 text-muted-foreground hover:text-primary transition-colors"
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
+
+        {/* Mobile Dropdown */}
+        {menuOpen && (
+          <div className="md:hidden border-t border-border/50 bg-background/95 backdrop-blur-md px-4 py-4 flex flex-col gap-4 text-sm">
+            {navLinks.map((item) => (
+              <a
+                key={item}
+                href={`#${item.toLowerCase()}`}
+                onClick={() => setMenuOpen(false)}
+                className="text-muted-foreground hover:text-primary transition-colors"
+              >
+                {item}
+              </a>
+            ))}
+          </div>
+        )}
       </nav>
 
-      {/* Hero Section */}
-      <section id="hero" className="min-h-[100dvh] pt-16 flex flex-col items-center justify-center relative overflow-hidden mesh-bg">
-        <div className="container mx-auto px-4 z-10">
-          <motion.div 
+      {/* Hero Section — Two Column */}
+      <section id="hero" className="min-h-[100dvh] pt-16 flex items-center relative overflow-hidden mesh-bg">
+        <div className="container mx-auto px-4 z-10 w-full">
+          <motion.div
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="flex flex-col items-center text-center max-w-3xl mx-auto"
+            className="flex flex-col-reverse md:flex-row items-center justify-between gap-12 md:gap-8 py-12 md:py-0"
           >
-            <motion.div variants={fadeInUp} className="mb-8 relative group">
-              <div className="w-32 h-32 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center overflow-hidden relative shadow-[0_0_30px_hsla(262,83%,58%,0.3)]">
-                <div className="text-center text-muted-foreground group-hover:text-primary transition-colors flex flex-col items-center gap-2">
-                  <Mail className="w-6 h-6" />
-                  <span className="text-[10px] font-sans">Add Photo</span>
+            {/* LEFT — Text Content */}
+            <motion.div
+              variants={fadeInUp}
+              className="flex-1 flex flex-col items-start text-left max-w-xl"
+            >
+              <motion.span
+                variants={fadeInUp}
+                className="text-sm font-sans text-primary/80 tracking-widest uppercase mb-4"
+              >
+                AI / ML Engineer
+              </motion.span>
+
+              <motion.h1
+                variants={fadeInUp}
+                className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tighter mb-5 leading-tight"
+              >
+                Harish<br />
+                <span className="gradient-text">Palanivel</span>
+              </motion.h1>
+
+              <motion.p
+                variants={fadeInUp}
+                className="text-base md:text-lg text-muted-foreground font-sans leading-relaxed mb-10 max-w-md"
+              >
+                Specializing in LLM-powered applications, RAG systems, and scalable APIs.
+                Building and deploying real-world AI products from scratch.
+              </motion.p>
+
+              <motion.div variants={fadeInUp} className="flex flex-wrap items-center gap-4">
+                <a href="#contact">
+                  <Button
+                    size="lg"
+                    data-testid="button-hero-contact"
+                    className="rounded-full px-8 gap-2 shadow-[0_0_20px_hsla(262,83%,58%,0.4)] hover:shadow-[0_0_30px_hsla(262,83%,58%,0.6)] transition-all"
+                  >
+                    Let's Talk <Mail className="w-4 h-4" />
+                  </Button>
+                </a>
+                <div className="flex gap-3">
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="rounded-full bg-transparent border-primary/20 hover:border-primary/50"
+                    asChild
+                  >
+                    <a href="https://github.com/Harish1404" target="_blank" rel="noreferrer" data-testid="link-hero-github">
+                      <Github className="w-5 h-5" />
+                    </a>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="rounded-full bg-transparent border-primary/20 hover:border-primary/50"
+                    asChild
+                  >
+                    <a href="https://linkedin.com/in/harish-palanivel-88b5901b7" target="_blank" rel="noreferrer" data-testid="link-hero-linkedin">
+                      <Linkedin className="w-5 h-5" />
+                    </a>
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="icon"
+                    className="rounded-full bg-transparent border-primary/20 hover:border-primary/50"
+                    asChild
+                  >
+                    <a href="https://instagram.com/placeholder" target="_blank" rel="noreferrer" data-testid="link-hero-instagram">
+                      <SiInstagram className="w-4 h-4" />
+                    </a>
+                  </Button>
                 </div>
-              </div>
+              </motion.div>
             </motion.div>
-            
-            <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4">
-              Harish Palanivel
-            </motion.h1>
-            
-            <motion.h2 variants={fadeInUp} className="text-xl md:text-3xl font-light text-muted-foreground mb-6 gradient-text">
-              AI/ML Engineer
-            </motion.h2>
-            
-            <motion.p variants={fadeInUp} className="text-base md:text-lg text-muted-foreground max-w-2xl mb-10 font-sans leading-relaxed">
-              Specializing in LLM-powered applications, RAG systems, and scalable APIs. Building and deploying real-world AI products from scratch.
-            </motion.p>
-            
-            <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-4">
-              <a href="#contact">
-                <Button size="lg" className="rounded-full px-8 gap-2 shadow-[0_0_20px_hsla(262,83%,58%,0.4)] hover:shadow-[0_0_30px_hsla(262,83%,58%,0.6)] transition-all">
-                  Let's Talk <Mail className="w-4 h-4" />
-                </Button>
-              </a>
-              <div className="flex gap-4">
-                <Button variant="outline" size="icon" className="rounded-full bg-transparent border-primary/20 hover:border-primary/50" asChild>
-                  <a href="https://github.com/Harish1404" target="_blank" rel="noreferrer"><Github className="w-5 h-5" /></a>
-                </Button>
-                <Button variant="outline" size="icon" className="rounded-full bg-transparent border-primary/20 hover:border-primary/50" asChild>
-                  <a href="https://linkedin.com/in/harish-palanivel-88b5901b7" target="_blank" rel="noreferrer"><Linkedin className="w-5 h-5" /></a>
-                </Button>
+
+            {/* RIGHT — Photo Placeholder (portrait: head-to-hip) */}
+            <motion.div
+              variants={fadeInUp}
+              className="flex-shrink-0 flex items-end justify-center"
+            >
+              {/* Portrait frame — taller than wide, like a head-to-hip photo */}
+              <div className="relative w-[260px] md:w-[300px] lg:w-[340px] aspect-[3/4] rounded-2xl overflow-hidden border-2 border-primary/30 shadow-[0_0_60px_hsla(262,83%,58%,0.25)] bg-card group">
+                {/* Animated gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-accent/10 z-10 pointer-events-none" />
+                {/* Placeholder content */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-muted-foreground group-hover:text-primary/70 transition-colors z-20">
+                  <div className="w-16 h-16 rounded-full bg-muted/60 flex items-center justify-center">
+                    <User className="w-8 h-8" />
+                  </div>
+                  <span className="text-xs font-sans tracking-wide opacity-70">Upload your photo here</span>
+                </div>
+                {/* Corner accent lines */}
+                <div className="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-primary/50 rounded-tl-sm z-20" />
+                <div className="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-accent/50 rounded-br-sm z-20" />
               </div>
             </motion.div>
           </motion.div>
         </div>
-        
-        <motion.div 
+
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5, duration: 1 }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
         >
           <a href="#about" className="text-muted-foreground hover:text-primary transition-colors">
             <ChevronDown className="w-6 h-6" />
@@ -455,9 +566,61 @@ export default function Home() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 text-center text-sm text-muted-foreground border-t border-border/20">
-        <div className="container mx-auto px-4">
-          <p>Built with React & Tailwind CSS. © {new Date().getFullYear()} Harish Palanivel.</p>
+      <footer className="py-12 border-t border-border/30 bg-card/30">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8">
+
+            {/* Brand */}
+            <div className="flex flex-col items-center md:items-start gap-2">
+              <span className="font-bold text-2xl tracking-tighter gradient-text">HP.</span>
+              <p className="text-xs text-muted-foreground font-sans max-w-[220px] text-center md:text-left">
+                AI/ML Engineer — building intelligent systems that matter.
+              </p>
+            </div>
+
+            {/* Social Icons */}
+            <div className="flex items-center gap-4">
+              {[
+                {
+                  href: "https://linkedin.com/in/harish-palanivel-88b5901b7",
+                  label: "LinkedIn",
+                  icon: <Linkedin className="w-5 h-5" />,
+                  color: "hover:text-[#0A66C2]",
+                },
+                {
+                  href: "https://github.com/Harish1404",
+                  label: "GitHub",
+                  icon: <Github className="w-5 h-5" />,
+                  color: "hover:text-foreground",
+                },
+                {
+                  href: "https://instagram.com/placeholder",
+                  label: "Instagram",
+                  icon: <SiInstagram className="w-5 h-5" />,
+                  color: "hover:text-[#E1306C]",
+                },
+              ].map(({ href, label, icon, color }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-testid={`link-footer-${label.toLowerCase()}`}
+                  aria-label={label}
+                  className={`p-3 rounded-full border border-border/40 text-muted-foreground ${color} hover:border-primary/40 transition-all duration-200 hover:scale-110 hover:shadow-[0_0_15px_hsla(262,83%,58%,0.2)]`}
+                >
+                  {icon}
+                </a>
+              ))}
+            </div>
+
+            {/* Copyright */}
+            <div className="text-xs text-muted-foreground font-sans text-center md:text-right">
+              <p>© {new Date().getFullYear()} Harish Palanivel.</p>
+              <p className="mt-1 opacity-60">Built with React & Tailwind CSS</p>
+            </div>
+
+          </div>
         </div>
       </footer>
     </div>
